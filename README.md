@@ -1,34 +1,106 @@
-# SWYNEX - Build Screens (Task 02)
+# SWYNEX — Field Service Booking Screens
 
-Simulated **Field Service Booking** screen prototype built with **Flutter & Dart** (`Material 3`) as part of the SWYNEX Technologies App Development Internship (Curriculum V2 / Task 02).
+A Flutter and Dart prototype for a field-service booking workflow, created for **SWYNEX Technologies App Development Internship — Task 02**.
 
-## 1. Original-to-Output Workflow
-1. **Baseline from Task 01:** Built upon the customer booking and cancellation state lifecycle mapped in Task 01 (`pending` → `open` → `closed` / `cancelled`).
-2. **Dataset Alignment:** Integrated all 24 synthetic records directly from `practice-data.csv` (5 fields: `booking_id`, `service`, `slot`, `status`, `technician`) alongside `data-dictionary.csv`.
-3. **Screen Prototype (`lib/main.dart`):**
-   - **List Screen (`BookingListScreen`):** Displays all 24 booking records with real-time search (by ID, service, or technician) and status filter chips (`all`, `pending`, `open`, `closed`, `cancelled`).
-   - **Detail Screen (`BookingDetailScreen`):** Shows all 5 fields for the selected booking with a terminal-state cancel guard (`closed` bookings cannot be cancelled).
-   - **New Booking Form (`NewBookingScreen`):** Dropdown for service (`Installation`, `Repair`, `Consultation`), choice chips for slot and technician, and validation preventing submission without a selected service.
-   - **Confirmation Screen (`ConfirmationScreen`):** Displays status confirmation after creating a new booking or cancelling an existing `pending`/`open` booking.
-4. **Validation Testing:** Executed 3 test cases (Normal Input, Missing/Empty Input, Constraint Violation) and logged results in `validation-results.csv`.
+The app demonstrates a simple booking lifecycle through a booking list, booking details, a new-booking form, and a confirmation screen. It uses Material 3 components and synthetic practice data.
 
-## 2. Data Summary (`practice-data.csv`)
-| Field | Values / Counts |
-| :--- | :--- |
-| `booking_id` | 24 synthetic IDs (`BOOKING-0001` to `BOOKING-0024`), preserved as text |
-| `service` | Installation (10), Consultation (9), Repair (5) |
-| `slot` | 09:00 (11), 10:30 (7), 14:00 (6) |
-| `status` | closed (11), pending (10), open (3) |
-| `technician` | Tech-B (10), Tech-A (7), Tech-C (7) |
+## Overview
 
-## 3. Assumptions, Setup & Limitations
-- **Setup:** Flutter & Dart, Android Studio, Material 3, tested on Android Emulator (`Pixel 10a`). No external third-party packages required.
-- **Assumptions:** All records are synthetic practice data supplied for simulation. Booking IDs and state transitions follow the Task 01 workflow.
-- **Limitations:** In-memory state only (changes reset when the app restarts); no backend database persistence or live payment/notification integration in Task 02.
+### Screens and features
 
-## 4. Repository Contents
-- `main.dart` — Complete Flutter screen prototype containing all 24 practice records
-- `practice-data.csv` — Original supplied practice dataset (24 records)
-- `data-dictionary.csv` — Field definitions
-- `validation-results.csv` — Completed validation evidence (T01–T03)
-- `README.md` — Documentation, workflow, setup, assumptions, and limitations
+| Screen | What it does |
+| --- | --- |
+| **Booking List** | Displays the 24 sample bookings, with search by booking ID, service, or technician. |
+| **Status Filters** | Filters bookings by All, Pending, Open, Closed, or Cancelled. |
+| **Booking Details** | Shows the selected booking's ID, service, slot, technician, and status. |
+| **New Booking** | Creates a booking by selecting a service, time slot, and technician. |
+| **Confirmation** | Displays the result after creating or cancelling a booking. |
+
+### Booking rules
+
+- New bookings are created with the `pending` status.
+- A booking can be cancelled while its status is `pending` or `open`.
+- A `closed` booking cannot be cancelled.
+- The app validates that a service is selected before a new booking is created.
+- Booking changes are stored in memory and reset when the app restarts.
+
+## Tech stack
+
+- **Language:** Dart
+- **Framework:** Flutter
+- **UI:** Material 3
+- **External packages:** No third-party runtime package is required by the app.
+
+## Project files
+
+| File | Purpose |
+| --- | --- |
+| `main.dart` | Main Flutter application and all four screens |
+| `practice-data (1).csv` | 24 synthetic booking records used by the prototype |
+| `data-dictionary (1).csv` | Definitions and examples for the dataset fields |
+| `validation-template (1).csv` | Blank template for recording validation test results |
+| `pubspec.yaml` | Flutter project configuration and dependencies |
+| `analysis_options.yaml` | Dart and Flutter lint configuration |
+
+> **Note:** The Dart entry-point is currently at the repository root, not in `lib/`. Run the app with the explicit target shown below.
+
+## Getting started
+
+### Requirements
+
+- Flutter SDK compatible with the Dart SDK constraint in `pubspec.yaml`
+- Android Studio with an emulator, or a connected Android device
+
+### Run locally
+
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/subhrax01/SWYNEX-Build-screens.git
+   cd SWYNEX-Build-screens
+   ```
+
+2. Install the Flutter dependencies:
+   ```bash
+   flutter pub get
+   ```
+
+3. Check available devices:
+   ```bash
+   flutter devices
+   ```
+
+4. Run the application using the root-level Dart entry point:
+   ```bash
+   flutter run -t main.dart
+   ```
+
+## Sample dataset
+
+The prototype starts with **24 synthetic booking records**.
+
+| Field | Description |
+| --- | --- |
+| `booking_id` | Unique sample booking identifier |
+| `service` | Installation, Repair, or Consultation |
+| `slot` | 09:00, 10:30, or 14:00 |
+| `status` | pending, open, or closed in the initial dataset |
+| `technician` | Assigned sample technician |
+
+The CSV files are included as reference data. The current app initializes its records directly in `main.dart`; it does not load the CSV at runtime.
+
+## Scope and limitations
+
+- This is a **UI and workflow prototype**, not a production booking platform.
+- Booking records are held in application memory only.
+- There is no backend, database, authentication, live technician availability, payment, or notification integration.
+- The included validation CSV is a template; it does not contain completed test evidence.
+
+## Author
+
+**Subhranil Paul**  
+B.Sc. Computer Science (Honours) Student  
+SWYNEX Technologies — App Development Internship
+
+---
+
+*Built as a learning project to practise Flutter UI development, form validation, navigation, and basic state management.*
